@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Metropolia AI Service Router – Concept Demo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #0f172a, #020617);
+        color: #e5e7eb;
+      }
+      .wrapper {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .card {
+        max-width: 900px;
+        width: 100%;
+        background: rgba(15, 23, 42, 0.96);
+        border-radius: 18px;
+        padding: 24px 28px;
+        border: 1px solid rgba(148, 163, 184, 0.4);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      }
+      h1 {
+        margin-top: 0;
+        font-size: 1.9rem;
+        margin-bottom: 0.2rem;
+      }
+      .subtitle {
+        font-size: 0.95rem;
+        color: #9ca3af;
+        margin-bottom: 1.4rem;
+      }
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 0.5rem;
+      }
+      .pill {
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(148, 163, 184, 0.16);
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #9ca3af;
+      }
+      h2 {
+        font-size: 1.1rem;
+        margin-top: 1.5rem;
+        margin-bottom: 0.4rem;
+      }
+      ul {
+        padding-left: 18px;
+        margin-top: 0.2rem;
+        margin-bottom: 0.7rem;
+        font-size: 0.95rem;
+        color: #d1d5db;
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
+          monospace;
+        font-size: 0.9rem;
+        background: #020617;
+        padding: 2px 6px;
+        border-radius: 6px;
+        border: 1px solid #4b5563;
+      }
+      pre {
+        background: #020617;
+        padding: 10px 12px;
+        border-radius: 12px;
+        border: 1px solid #4b5563;
+        overflow-x: auto;
+        font-size: 0.9rem;
+      }
+      a {
+        color: #38bdf8;
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .section {
+        margin-top: 1.2rem;
+      }
+      .tagline {
+        font-size: 0.9rem;
+        color: #9ca3af;
+      }
+      .footer {
+        font-size: 0.8rem;
+        color: #6b7280;
+        margin-top: 1.4rem;
+        border-top: 1px solid rgba(55, 65, 81, 0.7);
+        padding-top: 0.7rem;
+      }
+      .badge-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 0.5rem;
+        margin-bottom: 0.4rem;
+      }
+      .badge {
+        font-size: 0.8rem;
+        background: rgba(15, 118, 110, 0.3);
+        border-radius: 999px;
+        padding: 3px 10px;
+        border: 1px solid rgba(45, 212, 191, 0.4);
+        color: #a5f3fc;
+      }
+      @media (max-width: 640px) {
+        .card {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="card">
+        <div class="pill-row">
+          <div class="pill">Metropolia · Concept demo</div>
+          <div class="pill">Flask backend (local)</div>
+          <div class="pill">No external AI API</div>
+        </div>
+
+        <h1>Metropolia AI Service Router</h1>
+        <p class="subtitle">
+          A small Flask web app that simulates an AI-style assistant for Metropolia students. The app helps students
+          figure out which Metropolia service to contact, shows useful links and generates a polite example email in
+          English.
+        </p>
+
+        <div class="section">
+          <h2>What the app does</h2>
+          <ul>
+            <li>Reads a free-text description of the student's situation.</li>
+            <li>
+              Detects an intent category (for example:
+              <em>attendance / registration, wellbeing, certificates, IT access, general questions</em>).
+            </li>
+            <li>Suggests the most relevant Metropolia service (student services, IT helpdesk, healthcare, etc.).</li>
+            <li>Proposes concrete next steps and shows useful Metropolia links.</li>
+            <li>Generates a polite example email in English that the student can copy and send.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2>How it works (no real AI backend)</h2>
+          <p class="tagline">
+            This project does not call a real LLM or OpenAI API. Instead, it uses a Python function called
+            <code>fake_ai_router()</code> with rule-based logic.
+          </p>
+          <ul>
+            <li>Simple keyword-based rules to detect the intent.</li>
+            <li>Returns a JSON-like structure with category, service, steps, links and email text.</li>
+            <li>
+              The UI is designed like an LLM assistant, so in a future R&amp;D version the backend could be replaced
+              with a real LLM.
+            </li>
+          </ul>
+          <div class="badge-row">
+            <div class="badge">Flask</div>
+            <div class="badge">HTML + CSS</div>
+            <div class="badge">Rule-based AI</div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>Running the demo locally</h2>
+          <p>Clone the repository and run the Flask app on your own machine:</p>
+          <pre>
+git clone https://github.com/Minoo-YH/metropolia-ai-service-router.git
+cd metropolia-ai-service-router
+
+# (optional) create and activate a virtual environment
+python -m venv .venv
+.venv\Scripts\activate   # on Windows
+
+# install dependencies
+pip install flask
+
+# run the app
+python app.py
+          </pre>
+          <p>Then open <code>http://127.0.0.1:5000</code> in your browser.</p>
+        </div>
+
+        <div class="section">
+          <h2>Repository</h2>
+          <p>
+            Project source code:
+            <a href="https://github.com/Minoo-YH/metropolia-ai-service-router" target="_blank" rel="noreferrer">
+              github.com/Minoo-YH/metropolia-ai-service-router
+            </a>
+          </p>
+        </div>
+
+        <div class="section">
+          <h2>About the developer</h2>
+          <p class="tagline">
+            Created as part of an application to an AI development project at Metropolia.
+          </p>
+          <ul>
+            <li>Background in full-stack web development (Ammattiopisto Varia).</li>
+            <li>Interest in software engineering and applied AI.</li>
+            <li>Focus on practical tools that help students in real situations.</li>
+          </ul>
+        </div>
+
+        <div class="footer">
+          This page is a static overview hosted on GitHub Pages. The actual Flask app must be run locally as shown
+          above.
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
